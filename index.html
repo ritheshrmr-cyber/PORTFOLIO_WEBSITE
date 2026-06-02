@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rithesh RM | Data Science Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      width: 100%;
+      padding: 22px 8%;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    nav a {
+      margin-left: 26px;
+      font-size: 15px;
+      color: #cbd5e1;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .hero {
+      min-height: 92vh;
+      padding: 80px 8%;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 50px;
+      align-items: center;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.2), transparent 35%),
+        #0f172a;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 58px;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      color: #f8fafc;
+    }
+
+    .hero h1 span {
+      color: #38bdf8;
+    }
+
+    .hero h2 {
+      font-size: 26px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      font-size: 18px;
+      color: #94a3b8;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+    }
+
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    .profile-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 54px;
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .hero-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .hero-card p {
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.8);
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .stat-box h4 {
+      color: #38bdf8;
+      font-size: 22px;
+    }
+
+    .stat-box p {
+      font-size: 13px;
+      margin: 0;
+      color: #94a3b8;
+    }
+
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #94a3b8;
+      font-size: 17px;
+    }
+
+    .about-box {
+      max-width: 950px;
+      margin: auto;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 24px;
+      padding: 36px;
+      color: #cbd5e1;
+      font-size: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .skills-grid, .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 22px;
+      padding: 28px;
+      transition: 0.3s;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .card h3 {
+      color: #38bdf8;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      background: rgba(56, 189, 248, 0.1);
+      color: #7dd3fc;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .timeline {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    .timeline-item {
+      background: rgba(30, 41, 59, 0.78);
+      padding: 26px;
+      border-radius: 20px;
+      border-left: 5px solid #38bdf8;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+    }
+
+    .timeline-item h3 {
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      color: #94a3b8;
+    }
+
+    .contact-box {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(37,99,235,0.14));
+      border: 1px solid rgba(56,189,248,0.28);
+      border-radius: 26px;
+      padding: 42px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+    }
+
+    .contact-box h2 {
+      font-size: 34px;
+      margin-bottom: 16px;
+      color: #f8fafc;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      font-size: 17px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    footer {
+      padding: 24px 8%;
+      text-align: center;
+      color: #94a3b8;
+      background: #020617;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .profile-circle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      nav a {
+        margin: 8px;
+        display: inline-block;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero h2 {
+        font-size: 22px;
+      }
+
+      section {
+        padding: 70px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#home" class="logo">Rithesh RM</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div>
+      <span class="badge">Aspiring Data Scientist</span>
+      <h1>Hi, I'm <span>Rithesh RM</span></h1>
+      <h2>Machine Learning & Deep Learning Enthusiast</h2>
+      <p>
+        I build end-to-end data science projects using Python, machine learning,
+        deep learning, Flask, and deployment tools. My focus is on creating practical
+        projects that solve real problems and clearly show my skills.
+      </p>
+      <div class="buttons">
+        <a href="#projects" class="btn btn-primary">View My Projects</a>
+        <a href="mailto:ritheshrmr@gmail.com" class="btn btn-outline">Email Me</a>
+        <a href="https://github.com/ritheshrmr-cyber?tab=repositories" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="profile-circle">R</div>
+      <h3>Data Science Portfolio</h3>
+      <p>
+        Python developer focused on Machine Learning, Deep Learning, CNN projects,
+        and real-world model deployment.
+      </p>
+      <div class="stats">
+        <div class="stat-box">
+          <h4>ML</h4>
+          <p>Projects</p>
+        </div>
+        <div class="stat-box">
+          <h4>DL</h4>
+          <p>Learning</p>
+        </div>
+        <div class="stat-box">
+          <h4>Flask</h4>
+          <p>Deployment</p>
+        </div>
+        <div class="stat-box">
+          <h4>GitHub</h4>
+          <p>Portfolio</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>About Me</h2>
+      <p>A quick introduction about my learning and project journey</p>
+    </div>
+
+    <div class="about-box">
+      <p>
+        I am an aspiring Data Scientist currently building a strong foundation in
+        Python, data analysis, machine learning, and deep learning. I enjoy working
+        on complete end-to-end projects, starting from data collection and preprocessing
+        to model training, evaluation, deployment, and GitHub documentation.
+        My goal is to become industry-ready by creating practical projects in ML,
+        ANN, CNN, transfer learning, and computer vision.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-title">
+      <h2>Technical Skills</h2>
+      <p>Tools and technologies I am learning and using</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="card">
+        <h3>Programming</h3>
+        <p>Python, HTML, CSS, Git, GitHub</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">Git</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Data Analysis</h3>
+        <p>Pandas, NumPy, Matplotlib, Seaborn, EDA, data cleaning, and visualization.</p>
+        <div class="tags">
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">EDA</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Machine Learning</h3>
+        <p>Regression, classification, preprocessing pipelines, model training, and evaluation.</p>
+        <div class="tags">
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Regression</span>
+          <span class="tag">Classification</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Deep Learning</h3>
+        <p>ANN, CNN, TensorFlow, transfer learning, image classification, and computer vision.</p>
+        <div class="tags">
+          <span class="tag">ANN</span>
+          <span class="tag">CNN</span>
+          <span class="tag">TensorFlow</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Deployment</h3>
+        <p>Flask web applications, Render deployment, GitHub Pages, and basic production workflow.</p>
+        <div class="tags">
+          <span class="tag">Flask</span>
+          <span class="tag">Render</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Project Workflow</h3>
+        <p>Data ingestion, transformation, training, evaluation, prediction pipeline, and documentation.</p>
+        <div class="tags">
+          <span class="tag">Pipeline</span>
+          <span class="tag">Model Training</span>
+          <span class="tag">Documentation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-title">
+      <h2>Featured Projects</h2>
+      <p>Projects that showcase my data science and deep learning skills</p>
+    </div>
+
+    <div class="projects-grid">
+      <div class="card">
+        <h3>Student Math Score Prediction</h3>
+        <p>
+          End-to-end machine learning project that predicts a student's math score
+          using reading score, writing score, gender, ethnicity, parental education,
+          lunch type, and test preparation course.
+        </p>
+        <p><strong>Workflow:</strong> Data ingestion, EDA, transformation, model training, evaluation, Flask app, deployment.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Flask</span>
+          <span class="tag">Render</span>
+        </div>
+        <a class="project-link" href="https://github.com/ritheshrmr-cyber?tab=repositories" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="card">
+        <h3>Potato Disease Classification</h3>
+        <p>
+          Deep learning computer vision project idea that classifies potato leaf diseases
+          using CNN. This project helps in early detection of crop disease from leaf images.
+        </p>
+        <p><strong>Focus:</strong> Image preprocessing, CNN model, evaluation, prediction interface.</p>
+        <div class="tags">
+          <span class="tag">TensorFlow</span>
+          <span class="tag">CNN</span>
+          <span class="tag">Computer Vision</span>
+        </div>
+        <a class="project-link" href="https://github.com/ritheshrmr-cyber?tab=repositories" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="card">
+        <h3>Human Eye Disease Detection</h3>
+        <p>
+          Planned advanced deep learning project for detecting eye diseases using medical images,
+          transfer learning, and CNN-based computer vision techniques.
+        </p>
+        <p><strong>Focus:</strong> Transfer learning, medical image classification, model improvement.</p>
+        <div class="tags">
+          <span class="tag">Transfer Learning</span>
+          <span class="tag">CNN</span>
+          <span class="tag">Medical AI</span>
+        </div>
+        <a class="project-link" href="https://github.com/ritheshrmr-cyber?tab=repositories" target="_blank">Coming Soon →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="section-title">
+      <h2>Learning Journey</h2>
+      <p>My current roadmap in data science and deep learning</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Machine Learning Foundation</h3>
+        <p>Learning Python, Pandas, NumPy, Scikit-learn, EDA, feature engineering, and model evaluation.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>End-to-End ML Projects</h3>
+        <p>Building projects with proper workflow: data ingestion, transformation, training, prediction pipeline, Flask, and deployment.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Deep Learning & Computer Vision</h3>
+        <p>Learning ANN, CNN, TensorFlow, transfer learning, and building image classification projects for resume.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Let's Connect</h2>
+      <p>
+        I am open to learning opportunities, internships, collaborations, and data science projects.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:ritheshrmr@gmail.com" class="btn btn-primary">ritheshrmr@gmail.com</a>
+        <a href="https://github.com/ritheshrmr-cyber?tab=repositories" target="_blank" class="btn btn-outline">GitHub Profile</a>
+        <a href="#home" class="btn btn-outline">Back to Top</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Rithesh RM. Built with HTML & CSS.</p>
+  </footer>
+
+</body>
+</html>
+</html>
